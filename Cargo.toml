@@ -1,0 +1,15 @@
+[package]
+name = "crate-depot"
+version = "0.1.0"
+edition = "2024"
+description = "Small, embeddable Cargo alternative registry (sparse index)"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+axum = "0.8.9"
+serde_json = "1.0.157"
+sha2 = "0.11.3"
+tokio = { version = "1.54.1", features = ["full"] }
+
+[dev-dependencies]
+tower = { version = "0.5.3", features = ["util"] }
