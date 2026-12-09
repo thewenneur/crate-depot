@@ -15,7 +15,8 @@ jobs:
           TOKEN: ${{ github.token }}
         run: |
           git init -q --object-format=sha256 .
-          git -c http.extraheader="AUTHORIZATION: bearer $TOKEN" fetch -q --depth=1 \
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" fetch -q --depth=1 \
             "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_SHA"
           git checkout -q FETCH_HEAD
       - uses: dtolnay/rust-toolchain@stable
